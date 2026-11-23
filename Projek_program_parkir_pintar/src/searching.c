@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "../include/searching.h"
+#include "../include/utils.h"
 
 void Carikendaraan (Slotparkir parkir[3][50]){
     int jenis;

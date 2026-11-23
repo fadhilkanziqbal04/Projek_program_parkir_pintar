@@ -95,6 +95,7 @@ void kendaraankeluar(Slotparkir parkir[3][50], int *lantai, int *indeks){
     
     time_t raw_time = time(NULL);
     struct tm *keluar = localtime(&raw_time);
+    parkir[*lantai -1][*indeks].karcishilang = karcis;
     parkir[*lantai - 1][*indeks].waktukeluar_hour = keluar->tm_hour;
     parkir[*lantai - 1][*indeks].waktukeluar_mnt = keluar->tm_min;
 }

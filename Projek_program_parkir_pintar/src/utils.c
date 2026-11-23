@@ -7,7 +7,7 @@ void inputkendaraan(int *jenis){
     printf("\n2. Mobil penumpang");
     printf("\n3. Sepeda motor");
     printf("\nMasukkan tipe kendaraan : ");
-    while (scanf("%d", &jenis) != 1 || jenis < 1 || jenis > 3){
+    while (scanf("%d", jenis) != 1 || *jenis < 1 || *jenis > 3){
         int c;
         while ((c = getchar()) != '\n' && c != EOF);
         printf("Pilihan tidak valid, masukkan lagi : ");
@@ -15,7 +15,7 @@ void inputkendaraan(int *jenis){
 }
 void InputYaatauTidak(const char *pesan, int *pilihan){
     printf("%s", pesan);
-    while((scanf(" %d", &pilihan)) != 1 || pilihan > 1 || pilihan < 0){
+    while((scanf(" %d", pilihan)) != 1 || *pilihan > 1 || *pilihan < 0){
     int M;
     while((M = getchar()) != '\n');
         printf("Input tidak valid, masukkan lagi : ");
