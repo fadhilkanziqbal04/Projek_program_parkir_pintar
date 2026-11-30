@@ -1,333 +1,109 @@
-<div align="center">
+========================================
 
-<h1>SmartPark</h1>
-<p><b>Aplikasi Parkir Pintar berbasis konsol</b><br>
-Dikembangkan oleh Kelompok 6</p>
+Kendaraan Masuk
+Kendaraan Keluar
+Lihat Denah Parkir
+Booking slot
+Laporan & Riwayat
+Simpan & Keluar
+Kapasitas: 38/60 terisi (63%) Pilih menu:
 
-<img src="https://img.shields.io/badge/Bahasa-C-00599C?style=flat-square&logo=c&logoColor=white" alt="Bahasa C">
-<img src="https://img.shields.io/badge/Antarmuka-Konsol-2d2d2d?style=flat-square" alt="Konsol">
-<img src="https://img.shields.io/badge/Pengguna-Admin_Parkir-2e9e5b?style=flat-square" alt="Admin Parkir">
+fitur tambahan:
 
-<p>
-<a href="#tentang">Tentang</a> |
-<a href="#fitur">Fitur</a> |
-<a href="#kompilasi">Kompilasi</a> |
-<a href="#penggunaan">Penggunaan</a> |
-<a href="#tarif">Tarif</a> |
-<a href="#struktur">Struktur Folder</a> |
-<a href="#tim">Tim</a>
-</p>
+slot parkir khusus untuk customer yang membeli layanan VIP, dan ada diskon khusus
+mencari dan merekomendasikan slot terdekat yang masih tersedia
+booking slot parkir, slot yang di booking akan di tandai oleh admin agar tidak di anggap kosong, jika slot parkir terlambat di isi, booking di anggap batal dan slot kembali dianggap kosong
+laporan riwayat transaksi
 
-</div>
 
-<hr>
+List pembagian tugas dan detail alur kerja
 
-<h2 id="tentang">Tentang Aplikasi</h2>
+Bagian Rica:
 
-<p>SmartPark dirancang untuk <b>admin parkir</b>. Admin memasukkan data kendaraan customer, lalu program menyimpan dan mengolahnya: mencari slot, menghitung biaya, mencatat riwayat, dan membuat laporan. Semua fitur berjalan berdasarkan input admin lewat terminal.</p>
-
-<p>Gedung parkir memiliki 3 lantai dengan 50 slot per lantai (total 150 slot). Setiap lantai dipakai untuk satu jenis kendaraan.</p>
-
-<table>
-  <thead>
-    <tr>
-      <th align="left">Lantai</th>
-      <th align="left">Jenis kendaraan</th>
-      <th align="center">Slot</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr><td>Lantai 1</td><td>Mobil atau truk pengangkut barang</td><td align="center">50</td></tr>
-    <tr><td>Lantai 2</td><td>Mobil penumpang</td><td align="center">50</td></tr>
-    <tr><td>Lantai 3</td><td>Sepeda motor</td><td align="center">50</td></tr>
-  </tbody>
-</table>
-
-<h2 id="fitur">Fitur</h2>
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <b>Kendaraan masuk</b><br>
-      Parkir langsung atau lewat reservasi. Slot terisi sesuai jenis kendaraan dan waktu masuk dicatat.
-    </td>
-    <td width="50%" valign="top">
-      <b>Kendaraan keluar</b><br>
-      Program menghitung durasi dan biaya, menampilkan struk rincian, lalu mengosongkan slot setelah pembayaran.
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <b>Denah dan pencarian</b><br>
-      Melihat kondisi slot per lantai, mencari kendaraan lewat plat, dan menampilkan data kendaraan yang sedang parkir.
-    </td>
-    <td width="50%" valign="top">
-      <b>Booking slot</b><br>
-      Member dapat memesan slot. Slot booking ditandai agar tidak dianggap kosong, dan booking yang terlambat dianggap batal sehingga slot kembali kosong.
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <b>Tarif otomatis</b><br>
-      Biaya singkat, tarif per jam, batas maksimum 24 jam, diskon member, biaya booking, dan denda tiket hilang.
-    </td>
-    <td width="50%" valign="top">
-      <b>Riwayat dan laporan</b><br>
-      Kejadian masuk, reservasi, dan keluar dicatat. Laporan disimpan ke file teks dan disalin ke folder backup.
-    </td>
-  </tr>
-</table>
-
-<p><b>Penyimpanan data.</b> Setiap perubahan disimpan ke folder <code>data/</code>, sehingga data tidak hilang saat program ditutup dan dimuat kembali saat program dibuka.</p>
-
-<table>
-  <thead>
-    <tr><th align="left">File</th><th align="left">Isi</th></tr>
-  </thead>
-  <tbody>
-    <tr><td><code>data/parkir.dat</code></td><td>Kondisi seluruh slot</td></tr>
-    <tr><td><code>data/reservasi.dat</code></td><td>Reservasi yang masih menunggu kedatangan</td></tr>
-    <tr><td><code>data/riwayat.dat</code></td><td>Catatan seluruh kejadian parkir</td></tr>
-    <tr><td><code>laporan/laporan_YYYYMMDD.txt</code></td><td>Laporan yang bisa dibaca di Notepad, dibuat oleh program</td></tr>
-  </tbody>
-</table>
-
-<h2 id="kompilasi">Cara Kompilasi</h2>
-
-<p><b>Kebutuhan:</b> compiler GCC (di Windows gunakan MinGW atau MSYS2) dan sebuah terminal.</p>
-
-<p><b>1. Siapkan folder.</b> Jalankan dari folder utama proyek, yaitu folder yang berisi <code>src/</code> dan <code>include/</code>. Program tidak membuat folder sendiri, jadi folder berikut harus ada sebelum program dijalankan.</p>
-
-<pre><code>mkdir build data laporan backup</code></pre>
-
-<p><b>2. Kompilasi.</b></p>
-
-<table>
-  <thead>
-    <tr><th align="left">Terminal</th><th align="left">Perintah</th></tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>CMD</td>
-      <td><code>gcc src\*.c -Iinclude -o build\smartpark.exe -Wall</code></td>
-    </tr>
-    <tr>
-      <td>PowerShell</td>
-      <td><code>gcc (Get-ChildItem src\*.c).FullName -Iinclude -o build\smartpark.exe -Wall</code></td>
-    </tr>
-    <tr>
-      <td>Git Bash, Linux, macOS</td>
-      <td><code>gcc src/*.c -Iinclude -o build/smartpark -Wall</code></td>
-    </tr>
-  </tbody>
-</table>
-
-<p><b>3. Jalankan.</b></p>
-
-<pre><code>build\smartpark.exe</code></pre>
-
-<blockquote>
-<b>Penting:</b> jalankan program dari folder utama proyek, bukan dari dalam <code>build/</code>. Lokasi file data dihitung dari folder tempat program dijalankan.
-</blockquote>
-
-<blockquote>
-<b>Perhatian:</b> jika struktur data program pernah diubah, hapus <code>data/parkir.dat</code> dan <code>data/reservasi.dat</code> lebih dulu. File lama dibaca apa adanya sehingga isinya akan bergeser.
-</blockquote>
-
-<h2 id="penggunaan">Cara Penggunaan</h2>
-
-<p>Ketik angka pilihan lalu tekan <kbd>Enter</kbd>. Input yang tidak valid akan diminta ulang.</p>
-
-<pre><code>========================================
+Bagian menu.c
+========================================
         SMARTPARK - SISTEM PARKIR
 ========================================
  1. Kendaraan Masuk
  2. Kendaraan Keluar
  3. Lihat Denah Parkir
- 4. Booking Slot
- 5. Laporan &amp; Riwayat Transaksi
+ 4. Booking Slot            
+ 5. Laporan & Riwayat Transaksi
  0. Keluar
-========================================
- Kapasitas: 38/150 terisi (25.33%)
-========================================
-Pilih menu:</code></pre>
+----------------------------------------
+ Kapasitas: 38/150 terisi (25%) | Booking aktif: 3
+ Pilih menu:
 
-<p><b>Alur umum:</b></p>
+1. Kendaran masuk
+> Reservasi
+	>Input jenis kendaraan(1,2,3)
+		>Input plat nomor
+		>Program mengambil jam dan menit serta hari waktu sistem
+		>Program menampilkan jam berapa booking akan hangus
+		>fitur mencari dan menentukan lahan parkir(memprioritaskan slot member)
+		>menyimpan data booking
+		>kembali ke menu utama
+> Parkir langsung
+>Input plat nomor dkembali
+>Input jam dan menit kendaraan masuk 
+>Input apakah member atau tidak(1=iya, 0=tidak) 
+>mencari dan menentukan lahan parkir(jika member, memprioritaskan slot member) 
+>menyimpan data 
+>kembali ke menu utama
+2. Kendaraan keluar
+	>Input jenis kendaraan
+	>Input plat nomor
+	>Input jam keluar
+	>Input apakah member atau tidak(1=iya, 0=tidak)
+	>Input apakah karcis parkir hilang(1=iya, 0=tidak)
+	>Tampilkan data customer dan total biaya
+	>simpan data
+	>kosongkan slot parkir
+	>kembali ke menu utama
 
-<pre><code>Customer datang
-   |-- sudah booking  --&gt; Reservasi Tiba --|
-   |-- belum booking  --&gt; Parkir Langsung -|
-                                            v
-                                   Kendaraan parkir
-                                            |
-                                  Customer keluar
-                                            v
-                         Hitung tarif dan tampilkan struk
-                                            |
-                                  Pembayaran diterima
-                                            v
-                         Riwayat tersimpan, slot dikosongkan</code></pre>
 
-<p><b>Penulisan plat nomor.</b> Ketik tanpa spasi. Contoh: <code>BM1234HH</code>, atau <code>BM1234-</code> jika plat tidak memiliki huruf akhir.</p>
 
-<details>
-<summary><b>1. Kendaraan Masuk</b></summary>
-<br>
-<table>
-  <thead><tr><th align="left">Pilihan</th><th align="left">Kegunaan</th></tr></thead>
-  <tbody>
-    <tr><td>Reservasi, Buat Reservasi</td><td>Mencatat booking baru untuk member</td></tr>
-    <tr><td>Reservasi, Reservasi Tiba</td><td>Dipakai saat customer yang sudah booking datang</td></tr>
-    <tr><td>Parkir Langsung</td><td>Customer tanpa booking</td></tr>
-    <tr><td>0. Kembali</td><td>Kembali ke menu utama</td></tr>
-  </tbody>
-</table>
-</details>
+3. Denah parkir
+	>Tampilkan denah
+	>Cari kendaraan
+		>input plat nomor
+4.Booking slot
+	>Tampilkan semua booking
+		>pilih booking
+			>customer tiba
+			>batalkan booking
+			>kembali ke menu utama
 
-<details>
-<summary><b>2. Kendaraan Keluar</b></summary>
-<br>
-<ol>
-  <li>Pilih proses kendaraan keluar.</li>
-  <li>Masukkan plat kendaraan.</li>
-  <li>Jawab pertanyaan tiket hilang.</li>
-  <li>Program menampilkan struk: durasi, tarif, diskon, biaya booking, denda, dan total.</li>
-  <li>Setelah pembayaran diterima, transaksi dicatat ke riwayat dan slot dikosongkan.</li>
-</ol>
-</details>
+5.Laporan dan riwayat transaksi
 
-<details>
-<summary><b>3. Lihat Denah Parkir</b></summary>
-<br>
-<table>
-  <thead><tr><th align="left">Pilihan</th><th align="left">Kegunaan</th></tr></thead>
-  <tbody>
-    <tr><td>1. Tampilkan Denah</td><td>Kondisi slot di setiap lantai</td></tr>
-    <tr><td>2. Cari Kendaraan</td><td>Mencari lokasi kendaraan lewat plat</td></tr>
-    <tr><td>3. Tampilkan data kendaraan</td><td>Daftar kendaraan yang sedang parkir beserta detailnya</td></tr>
-  </tbody>
-</table>
-</details>
+Contoh gambaran outputnya (Bagian Rafif)
 
-<details>
-<summary><b>4. Booking Slot</b></summary>
-<br>
-<p>Dipakai untuk menghapus booking yang dibatalkan customer. Pembuatan booking dilakukan dari menu Kendaraan Masuk, bagian Reservasi.</p>
-</details>
+ 
 
-<details>
-<summary><b>5. Laporan dan Riwayat Transaksi</b></summary>
-<br>
-<table>
-  <thead><tr><th align="left">Pilihan</th><th align="left">Kegunaan</th></tr></thead>
-  <tbody>
-    <tr><td>Tampilkan riwayat</td><td>Menampilkan 5 catatan terbaru (masuk, reservasi, keluar)</td></tr>
-    <tr><td>Simpan laporan</td><td>Menyimpan laporan ke <code>laporan/</code> dan menyalinnya ke <code>backup/</code></td></tr>
-  </tbody>
-</table>
-<p>Laporan memuat jumlah kendaraan masuk, keluar, reservasi, dan total pendapatan.</p>
-</details>
+File yg akan dikerjakan rica:
+main.c (program utama untuk memanggil semua fungsi dan file yg akan di gunakan)
+menu.c dan menu.h(pembuatan tampilan menu)
+utils.c dan utils(bagian berisi fungsi fungsi seperti input plat nomor, dll,  agar tidak perlu mengulangi program yg sama terus menerus)
+untuk input waktu kendaraan masuk, keluar dan booking, buat input nya dalam bentuk jam dan waktu
 
-<h2 id="tarif">Aturan Tarif</h2>
+Bagian fitur fitur penghitung tarif adalah bagian alfian, yaitu:
+tarif.h(tempat deklarasi semua struct dan fungsi yang akan dipakai)
+tarif.c(tempat berisi perintah perintah untuk fungsi fungsi itu)
+untuk menentukan waktu nya,  konversi jam menjadi menit dulu lalu gabungkan dengan menit sebelumnya, jadi yg dihitung adalah total menit nya
 
-<table>
-  <thead>
-    <tr>
-      <th align="left">Jenis</th>
-      <th align="right">Per jam</th>
-      <th align="right">0 - 30 menit</th>
-      <th align="right">31 - 59 menit</th>
-      <th align="right">Maks. per 24 jam</th>
-      <th align="right">Denda tiket hilang</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr><td>Barang (truk)</td><td align="right">Rp8.000</td><td align="right">Rp2.000</td><td align="right">Rp6.000</td><td align="right">Rp40.000</td><td align="right">Rp25.000</td></tr>
-    <tr><td>Mobil</td><td align="right">Rp4.000</td><td align="right">Rp1.000</td><td align="right">Rp3.000</td><td align="right">Rp20.000</td><td align="right">Rp25.000</td></tr>
-    <tr><td>Motor</td><td align="right">Rp2.000</td><td align="right">Rp500</td><td align="right">Rp1.500</td><td align="right">Rp10.000</td><td align="right">Rp10.000</td></tr>
-  </tbody>
-</table>
 
-<p>Kolom 0 - 30 menit adalah 25% dari tarif per jam, dan kolom 31 - 59 menit adalah 75% dari tarif per jam.</p>
 
-<ul>
-  <li><b>Mulai 1 jam:</b> jam pertama dikenai tarif satu jam penuh, dan setiap jam penuh berikutnya dikenai tarif penuh.</li>
-  <li><b>Sisa menit:</b> sisa sampai 30 menit tidak menambah biaya. Sisa lebih dari 30 menit ditambah setengah tarif per jam.</li>
-  <li><b>Diskon member:</b> 10% dari tarif parkir pada weekday dan 15% pada weekend.</li>
-  <li><b>Booking</b> (khusus member): biaya tambahan Rp3.000 pada weekday dan Rp5.000 pada weekend.</li>
-  <li><b>Weekend</b> adalah Sabtu dan Minggu, mengikuti hari saat kendaraan keluar.</li>
-</ul>
+Fitur yang dikerjakan Rafif:
+fileio.c dan fileio.h (untuk menyimpan data kedalam file dan membacanya)
+riwayattransaksi.c dan riwayattransaksii.h (untuk menampilkan 5 riwayat kendaraan masuk, keluar atau reservasi terbaru)
+laporan.c dan laporan.h(untuk menyalin semua history kedalam  file txt yg bisa dibaca manusia)
+folder backup, setiap laporan di simpan, otomatis membuat salinannya di folder backup
 
-<pre><code>Total = (Tarif parkir - Diskon member) + Biaya booking + Denda</code></pre>
 
-<p><b>Contoh.</b> Mobil member, parkir 2 jam 40 menit pada weekday, tanpa booking dan tiket tidak hilang:</p>
+kegunaan file file:
+file di src itu semua file program/source code, sementara di include itu isinya file header
+file utils isi nya fungsi yg bisa di pakai untuk program seperti input waktu, input plat, dll
 
-<pre><code>Jam pertama               Rp4.000
-Jam penuh berikutnya      Rp4.000
-Sisa 40 menit (&gt; 30)       Rp2.000
-Tarif parkir              Rp10.000
-Diskon member 10%        -Rp1.000
-Total                     Rp9.000</code></pre>
 
-<p>Nilai tarif diatur di <code>include/config.h</code>, sehingga dapat diubah tanpa menyentuh logika program.</p>
 
-<h2 id="struktur">Struktur Folder</h2>
 
-<pre><code>Projek_program_parkir_pintar/
-|-- README.md
-|-- src/
-|   |-- main.c                 alur utama dan loop menu
-|   |-- menu.c                 tampilan menu dan submenu
-|   |-- utils.c                validasi input
-|   |-- parkir.c               masuk, keluar, reservasi, kapasitas
-|   |-- denah.c                tampilan denah parkir
-|   |-- searching.c            pencarian kendaraan
-|   |-- tarif.c                tarif, denda, diskon, struk
-|   |-- riwayatTransaksi.c     pencatatan dan tampilan riwayat
-|   |-- laporan.c              menu dan file laporan
-|   `-- fileio.c               simpan dan muat data
-|-- include/
-|   |-- config.h               konstanta: ukuran, tarif, lokasi file
-|   |-- menu.h
-|   |-- utils.h
-|   |-- parkir.h               struct Slotparkir
-|   |-- denah.h
-|   |-- searching.h
-|   |-- tarif.h
-|   |-- riwayatTransaksi.h
-|   |-- laporan.h
-|   `-- fileio.h
-|-- data/                      kosong di awal, diisi data array parkir
-|-- laporan/                   diisi otomatis oleh program
-|-- backup/                    salinan laporan
-`-- build/                     hasil kompilasi (tidak di-commit)</code></pre>
-
-<h2>Masalah Umum</h2>
-
-<table>
-  <thead><tr><th align="left">Masalah</th><th align="left">Penyebab dan solusi</th></tr></thead>
-  <tbody>
-    <tr><td>Data tidak tersimpan</td><td>Folder <code>data/</code> belum ada. Buat dengan <code>mkdir data</code>.</td></tr>
-    <tr><td>Laporan gagal dibuat</td><td>Folder <code>laporan/</code> atau <code>backup/</code> belum ada.</td></tr>
-    <tr><td>Data parkir tampak berantakan setelah program diperbarui</td><td>File <code>.dat</code> lama tidak cocok dengan struct baru. Hapus <code>data/parkir.dat</code> dan <code>data/reservasi.dat</code>.</td></tr>
-    <tr><td><code>gcc</code> tidak dikenali</td><td>GCC belum terpasang atau belum masuk PATH.</td></tr>
-    <tr><td><code>undefined reference</code> saat kompilasi</td><td>Ada file <code>.c</code> yang tidak ikut dikompilasi. Pastikan memakai <code>src\*.c</code>.</td></tr>
-  </tbody>
-</table>
-
-<h2 id="tim">Tim Pengembang</h2>
-
-<div align="center">
-<p><b>Kelompok 6</b></p>
-
-<table>
-  <tr>
-    <td align="center" width="25%"><b>Fadhil Kanziqbal</b><br><sub>NIM 26071104060</sub></td>
-    <td align="center" width="25%"><b>Muhammad Alfian Tanjung</b><br><sub>NIM 26071305499</sub></td>
-    <td align="center" width="25%"><b>Rafif Dewantara</b><br><sub>NIM 26071102702</sub></td>
-    <td align="center" width="25%"><b>Rica Nur Adella</b><br><sub>NIM 26071101586</sub></td>
-  </tr>
-</table>
-
-<p><sub>Proyek Akhir Pemrograman</sub></p>
-</div>
