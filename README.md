@@ -53,7 +53,7 @@ Dikembangkan oleh Kelompok 6</p>
     </td>
     <td width="50%" valign="top">
       <b>Kendaraan keluar</b><br>
-      Program menghitung durasi dan biaya, menampilkan struk rincian, lalu mengosongkan slot setelah pembayaran.
+      Program menghitung durasi dan biaya, menampilkan struk rincian, lalu mengosongkan slot setelah admin menekan Enter.
     </td>
   </tr>
   <tr>
@@ -62,8 +62,8 @@ Dikembangkan oleh Kelompok 6</p>
       Melihat kondisi slot per lantai, mencari kendaraan lewat plat, dan menampilkan data kendaraan yang sedang parkir.
     </td>
     <td width="50%" valign="top">
-      <b>Booking slot</b><br>
-      Member dapat memesan slot. Slot booking ditandai agar tidak dianggap kosong, dan booking yang terlambat dianggap batal sehingga slot kembali kosong.
+      <b>Reservasi slot</b><br>
+      Reservasi khusus member. Slot booking ditandai agar tidak dianggap kosong. Booking yang melewati 30 menit muncul sebagai pengingat di menu utama, dan yang melewati 1 jam dianggap batal sehingga slot kembali kosong.
     </td>
   </tr>
   <tr>
@@ -144,13 +144,15 @@ Dikembangkan oleh Kelompok 6</p>
  1. Kendaraan Masuk
  2. Kendaraan Keluar
  3. Lihat Denah Parkir
- 4. Booking Slot
+ 4. Kosongkan slot
  5. Laporan &amp; Riwayat Transaksi
  0. Keluar
 ========================================
  Kapasitas: 38/150 terisi (25.33%)
 ========================================
 Pilih menu:</code></pre>
+
+<p>Di bawah baris kapasitas, program menampilkan pengingat untuk booking yang sudah melewati 30 menit (maksimal 3 booking, diurutkan dari yang paling lama).</p>
 
 <p><b>Alur umum:</b></p>
 
@@ -164,11 +166,13 @@ Pilih menu:</code></pre>
                                             v
                          Hitung tarif dan tampilkan struk
                                             |
-                                  Pembayaran diterima
+                                    Admin menekan Enter
                                             v
                          Riwayat tersimpan, slot dikosongkan</code></pre>
 
-<p><b>Penulisan plat nomor.</b> Ketik tanpa spasi. Contoh: <code>BM1234HH</code>, atau <code>BM1234-</code> jika plat tidak memiliki huruf akhir.</p>
+<p><b>Penulisan plat nomor.</b> Terdiri dari 1 sampai 2 huruf, 1 sampai 4 angka, lalu 1 sampai 3 huruf. Ketik tanpa spasi. Contoh: <code>BM1234HH</code>, atau <code>BM1234-</code> jika plat tidak memiliki huruf akhir. Ketik <code>0</code> untuk kembali.</p>
+
+<p><b>Nomor slot.</b> Nomor slot terdiri dari nomor lantai dan urutan slot. Contoh: <code>101</code> adalah lantai 1 slot 1, dan <code>250</code> adalah lantai 2 slot 50.</p>
 
 <details>
 <summary><b>1. Kendaraan Masuk</b></summary>
@@ -176,23 +180,31 @@ Pilih menu:</code></pre>
 <table>
   <thead><tr><th align="left">Pilihan</th><th align="left">Kegunaan</th></tr></thead>
   <tbody>
-    <tr><td>Reservasi, Buat Reservasi</td><td>Mencatat booking baru untuk member</td></tr>
-    <tr><td>Reservasi, Reservasi Tiba</td><td>Dipakai saat customer yang sudah booking datang</td></tr>
+    <tr><td>Reservasi, Buat Reservasi</td><td>Mencatat booking baru. Reservasi otomatis dianggap member dan jam booking diambil dari waktu saat ini</td></tr>
+    <tr><td>Reservasi, Reservasi Tiba</td><td>Dipakai saat customer yang sudah booking datang. Waktu masuk dicatat dari jam saat ini</td></tr>
     <tr><td>Parkir Langsung</td><td>Customer tanpa booking</td></tr>
     <tr><td>0. Kembali</td><td>Kembali ke menu utama</td></tr>
   </tbody>
 </table>
+<p><b>Langkah Parkir Langsung:</b></p>
+<ol>
+  <li>Pilih jenis kendaraan (1 barang, 2 mobil, 3 motor, 0 kembali).</li>
+  <li>Jawab apakah customer member (1 ya, 0 tidak, 99 kembali).</li>
+  <li>Masukkan plat nomor.</li>
+  <li>Program menampilkan nomor slot yang diberikan.</li>
+</ol>
+<p>Slot 1 sampai 10 di setiap lantai khusus member. Non-member mendapat slot mulai dari nomor 11.</p>
 </details>
 
 <details>
 <summary><b>2. Kendaraan Keluar</b></summary>
 <br>
 <ol>
-  <li>Pilih proses kendaraan keluar.</li>
-  <li>Masukkan plat kendaraan.</li>
-  <li>Jawab pertanyaan tiket hilang.</li>
+  <li>Pilih Input kendaraan keluar, lalu pilih jenis kendaraan.</li>
+  <li>Jawab apakah karcis hilang (1 ya, 0 tidak, 99 kembali).</li>
+  <li>Jika karcis hilang, masukkan plat nomor. Jika karcis ada, masukkan nomor parkir yang tertera di karcis.</li>
   <li>Program menampilkan struk: durasi, tarif, diskon, biaya booking, denda, dan total.</li>
-  <li>Setelah pembayaran diterima, transaksi dicatat ke riwayat dan slot dikosongkan.</li>
+  <li>Transaksi dicatat ke riwayat, lalu tekan Enter untuk mengosongkan slot.</li>
 </ol>
 </details>
 
@@ -210,9 +222,15 @@ Pilih menu:</code></pre>
 </details>
 
 <details>
-<summary><b>4. Booking Slot</b></summary>
+<summary><b>4. Kosongkan Slot</b></summary>
 <br>
-<p>Dipakai untuk menghapus booking yang dibatalkan customer. Pembuatan booking dilakukan dari menu Kendaraan Masuk, bagian Reservasi.</p>
+<p>Mengosongkan satu slot secara manual, misalnya untuk menghapus booking yang dibatalkan customer.</p>
+<ol>
+  <li>Pilih Hapus Booking, lalu pilih jenis kendaraan.</li>
+  <li>Masukkan nomor parkir (0 untuk kembali).</li>
+  <li>Slot langsung dikosongkan.</li>
+</ol>
+<p>Fitur ini tidak menghitung tarif dan tidak mencatat riwayat. Gunakan Kendaraan Keluar untuk kendaraan yang sudah selesai parkir.</p>
 </details>
 
 <details>
@@ -221,8 +239,8 @@ Pilih menu:</code></pre>
 <table>
   <thead><tr><th align="left">Pilihan</th><th align="left">Kegunaan</th></tr></thead>
   <tbody>
-    <tr><td>Tampilkan riwayat</td><td>Menampilkan 5 catatan terbaru (masuk, reservasi, keluar)</td></tr>
-    <tr><td>Simpan laporan</td><td>Menyimpan laporan ke <code>laporan/</code> dan menyalinnya ke <code>backup/</code></td></tr>
+    <tr><td>1. Tampilkan riwayat parkir</td><td>Menampilkan 5 catatan terbaru</td></tr>
+    <tr><td>2. Simpan laporan</td><td>Menyimpan laporan ke <code>laporan/</code> dan menyalinnya ke <code>backup/</code></td></tr>
   </tbody>
 </table>
 <p>Laporan memuat jumlah kendaraan masuk, keluar, reservasi, dan total pendapatan.</p>
