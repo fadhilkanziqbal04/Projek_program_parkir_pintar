@@ -302,19 +302,6 @@ Total                     Rp9.000</code></pre>
 |-- backup/                    salinan laporan
 `-- build/                     hasil kompilasi (tidak di-commit)</code></pre>
 
-<h2>Masalah Umum</h2>
-
-<table>
-  <thead><tr><th align="left">Masalah</th><th align="left">Penyebab dan solusi</th></tr></thead>
-  <tbody>
-    <tr><td>Data tidak tersimpan</td><td>Folder <code>data/</code> belum ada. Buat dengan <code>mkdir data</code>.</td></tr>
-    <tr><td>Laporan gagal dibuat</td><td>Folder <code>laporan/</code> atau <code>backup/</code> belum ada.</td></tr>
-    <tr><td>Data parkir tampak berantakan setelah program diperbarui</td><td>File <code>.dat</code> lama tidak cocok dengan struct baru. Hapus <code>data/parkir.dat</code> dan <code>data/reservasi.dat</code>.</td></tr>
-    <tr><td><code>gcc</code> tidak dikenali</td><td>GCC belum terpasang atau belum masuk PATH.</td></tr>
-    <tr><td><code>undefined reference</code> saat kompilasi</td><td>Ada file <code>.c</code> yang tidak ikut dikompilasi. Pastikan memakai <code>src\*.c</code>.</td></tr>
-  </tbody>
-</table>
-
 <h2 id="tim">Tim Pengembang</h2>
 
 <div align="center">
