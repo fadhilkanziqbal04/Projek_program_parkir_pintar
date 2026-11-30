@@ -21,8 +21,8 @@ int main(){
     muatParkir(parkir);
     muatReservasi(parkir);
     muatRiwayat();
-    int lantai;
-    int indeks;
+    int lantai = 0;
+    int indeks = -1;
     
     int menu ;
     do {
@@ -135,6 +135,7 @@ int main(){
                 switch(sub4){
                     case 1:
                         kosongkanslot(parkir);
+                        simpanParkir(parkir);
                         simpanReservasi(parkir);
                         break;
                     case 0:

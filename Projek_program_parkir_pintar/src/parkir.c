@@ -23,7 +23,7 @@ void Inputdatakendaraan (Slotparkir parkir[3][50]){
     if(member == 1){
        idx = i;
     } else {
-        idx = i + 20;
+        idx = i + 10;
     }
     for(i = idx; i < 50; i++){
         if (parkir[jenis - 1][i].terisi == 0){
@@ -180,7 +180,7 @@ void Inputdatareservasi (Slotparkir parkir[3][50]){
             parkir[jenis - 1][i].terisi = 1;
             parkir[jenis - 1][i].booking = 1;
             parkir[jenis - 1][i].status_booking = 1;
-            catatMasuk(&parkir[jenis - 1][i]);
+            catatReservasi(&parkir[jenis - 1][i]);
             printf("Nomor slot parkir nya adalah : %d\n", parkir[jenis - 1][i].nomor);
             break;
         }
