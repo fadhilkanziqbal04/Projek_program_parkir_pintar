@@ -1,14 +1,15 @@
 #include <stdio.h>
 #include <string.h>
 #include "../include/denah.h"
+#include "../include/utils.h"
 void tampilkandenah(Slotparkir parkir[3][50]){
     int lantaiParkir;
     printf("Masukkan lantai parkir : ");
     while (scanf("%d", &lantaiParkir) != 1 || lantaiParkir < 1 || lantaiParkir > 3){
-        int c;
-        while ((c = getchar()) != '\n' && c != EOF);
+        bersihkaninput();
         printf("Lantai tidak valid, masukkan lagi : ");
     }
+    bersihkaninput();
     switch (lantaiParkir)
     {
     case 1:

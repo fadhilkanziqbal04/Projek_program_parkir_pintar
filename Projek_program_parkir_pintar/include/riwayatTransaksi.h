@@ -3,13 +3,7 @@
 
 #include <stdio.h>
 #include "parkir.h"
-
-#define MAX_RIWAYAT     1000
-#define JUMLAH_TERBARU  5 
-
-#define EVENT_MASUK      1
-#define EVENT_KELUAR     2
-#define EVENT_RESERVASI  3
+#include "config.h"
 
 typedef struct {
     int    kejadian;

@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <limits.h>
-#include "menu.h"
+#include "../include/menu.h"
+#include "../include/parkir.h"
 
 // =================================
 // FUNGSI MENERIMA INPUT
@@ -81,9 +82,13 @@ int inputValid(const char *prompt, const int pilihanValid[], int jumlah) {
 // MENU UTAMA
 // =================================
 
-int tampilkanMenu(void) {
+int tampilkanMenu(Slotparkir parkir [3][50]) {
     int pilihan;
     int opsi[] = {0, 1, 2, 3, 4, 5};
+    kandidatbookinghangus pengingat[150];
+    int jumlahkandidat = pengingatWaktuReservasi(parkir, pengingat);
+    int terisi = Cekkapasitas(parkir);
+    int total = 150;
 
     printf("\n");
     printf("========================================\n");
@@ -92,11 +97,13 @@ int tampilkanMenu(void) {
     printf(" 1. Kendaraan Masuk\n");
     printf(" 2. Kendaraan Keluar\n");
     printf(" 3. Lihat Denah Parkir\n");
-    printf(" 4. Booking Slot\n");
+    printf(" 4. Kosongkan slot\n");
     printf(" 5. Laporan & Riwayat Transaksi\n");
     printf(" 0. Keluar\n");
     printf("========================================\n");
-
+    printf(" Kapasitas: %d/%d terisi (%.2f%%)\n", terisi, total, (float)terisi * 100 / total);
+    cetakreservasimendekatibatas(pengingat, jumlahkandidat);
+    
     pilihan = inputValid("Pilih menu: ", opsi, 6);
 
     return pilihan;
@@ -126,15 +133,14 @@ int tampilkanSubmenuKendaraanMasuk(void) {
 
 int tampilkanSubmenuReservasi(void) {
     int pilihan;
-    int opsi[] = {0, 1, 2, 10};
+    int opsi[] = {0, 1, 2};
 
     printf("\n===== RESERVASI =====\n");
     printf("1. Buat Reservasi\n");
     printf("2. Reservasi Tiba\n");
     printf("0. Kembali\n");
-    printf("10. Kembali ke Menu Utama\n");
 
-    pilihan = inputValid("Pilih menu: ", opsi, 4);
+    pilihan = inputValid("Pilih menu: ", opsi, 3);
 
     return pilihan;
 }
@@ -145,12 +151,13 @@ int tampilkanSubmenuReservasi(void) {
 
 int tampilkanSubmenuKendaraanKeluar(void) {
     int pilihan;
-    int opsi[] = {0};
+    int opsi[] = {0, 1};
 
     printf("\n===== KENDARAAN KELUAR =====\n");
+    printf("1. Input kendaraan keluar\n");
     printf("0. Kembali\n");
 
-    pilihan = inputValid("Pilih menu: ", opsi, 1);
+    pilihan = inputValid("Pilih menu: ", opsi, 2);
 
     return pilihan;
 }
@@ -161,14 +168,15 @@ int tampilkanSubmenuKendaraanKeluar(void) {
 
 int tampilkanSubmenuDenah(void) {
     int pilihan;
-    int opsi[] = {0, 1, 2};
+    int opsi[] = {0, 1, 2, 3};
 
     printf("\n===== DENAH PARKIR =====\n");
     printf("1. Tampilkan Denah\n");
     printf("2. Cari Kendaraan\n");
+    printf("3. Tampilkan data kendaraan\n");
     printf("0. Kembali\n");
 
-    pilihan = inputValid("Pilih menu: ", opsi, 3);
+    pilihan = inputValid("Pilih menu: ", opsi, 4);
 
     return pilihan;
 }
@@ -196,12 +204,14 @@ int tampilkanSubmenuBooking(void) {
 
 int tampilkanSubmenuRiwayat(void) {
     int pilihan;
-    int opsi[] = {0};
+    int opsi[] = {0, 1, 2};
 
     printf("\n===== LAPORAN & RIWAYAT TRANSAKSI =====\n");
+    printf("1. Tampilkan riwayat parkir\n");
+    printf("2. Simpan laporan\n");
     printf("0. Kembali\n");
 
-    pilihan = inputValid("Pilih menu: ", opsi, 1);
+    pilihan = inputValid("Pilih menu: ", opsi, 3);
 
     return pilihan;
 }

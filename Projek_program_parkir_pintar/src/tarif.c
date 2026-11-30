@@ -5,7 +5,7 @@
 #define MENIT_PER_JAM 60
 #define MENIT_PER_HARI 1440
 
-/* Mengambil tarif per jam sesuai jenis kendaraan. */
+
 static int ambilTarifPerJam(int jenis) {
     switch (jenis) {
         case JENIS_TRUK:  return TARIF_TRUK_PER_JAM;
@@ -15,7 +15,7 @@ static int ambilTarifPerJam(int jenis) {
     }
 }
 
-/* Mengambil batas maksimum biaya untuk satu periode 24 jam. */
+
 static int ambilMaksimum24Jam(int jenis) {
     switch (jenis) {
         case JENIS_TRUK:  return MAKS_TRUK_24_JAM;
@@ -25,7 +25,7 @@ static int ambilMaksimum24Jam(int jenis) {
     }
 }
 
-/* Tarif untuk satu potongan waktu yang panjangnya maksimal 24 jam. */
+
 static int hitungTarifSatuPeriode(int tarifPerJam, int durasiMenit) {
     int biaya;
     int sisaMenit;
@@ -35,7 +35,7 @@ static int hitungTarifSatuPeriode(int tarifPerJam, int durasiMenit) {
         return 0;
     }
 
-    /* Ketentuan biaya singkat sebelum satu jam. */
+
     if (durasiMenit <= 30) {
         return (tarifPerJam * PERSEN_BIAYA_SINGKAT + 50) / 100;
     }
@@ -44,17 +44,15 @@ static int hitungTarifSatuPeriode(int tarifPerJam, int durasiMenit) {
         return (tarifPerJam * PERSEN_BIAYA_SINGKAT_TAMBAHAN + 50) / 100;
     }
 
-    /* Jam pertama selalu dikenakan tarif satu jam. */
+
     biaya = tarifPerJam;
     sisaMenit = durasiMenit - MENIT_PER_JAM;
 
-    /* Setiap jam penuh setelah jam pertama dikenakan tarif penuh. */
+
     jamPenuh = sisaMenit / MENIT_PER_JAM;
     biaya += jamPenuh * tarifPerJam;
     sisaMenit %= MENIT_PER_JAM;
 
-    /* Setelah jam pertama, sisa sampai 30 menit tidak menambah biaya.
-       Jika lebih dari 30 menit, tambahkan setengah tarif per jam. */
     if (sisaMenit > 30) {
         biaya += (tarifPerJam + 1) / 2;
     }
@@ -73,7 +71,7 @@ int hitungDurasi(time_t waktuMasuk, time_t waktuKeluar) {
     selisihDetik = difftime(waktuKeluar, waktuMasuk);
     totalDetik = (long)selisihDetik;
 
-    /* Pembulatan ke atas: 1 detik tetap dihitung 1 menit. */
+
     return (int)((totalDetik + 59) / 60);
 }
 
@@ -91,7 +89,6 @@ int hitungTarif(int jenis, int durasiMenit) {
         return 0;
     }
 
-    /* Setiap blok 24 jam memiliki batas maksimum masing-masing. */
     while (sisaDurasi > 0) {
         int durasiPeriode;
         int biayaPeriode;
@@ -189,7 +186,7 @@ int prosesPerhitunganTarif(int jenis, int durasiMenit,
     if (isBooking == 1) {
         biayaBooking = hitungBiayaBooking(jenisHari);
         if (biayaBooking < 0 || isMember != 1) {
-            return 0; /* Booking hanya boleh dilakukan member. */
+            return 0; 
         }
     }
 
@@ -227,19 +224,19 @@ void cetakStruk(const RincianTarif *rincian) {
 
 int prosesTarifSlot(
     Slotparkir *slot,
-    int jenisHari,
     RincianTarif *rincian
 ) {
     int waktuMasuk;
     int waktuKeluar;
     int durasiMenit;
+    int jenishari = ambiljenishari();
     int berhasil;
 
     if (slot == NULL || rincian == NULL) {
         return 0;
     }
 
-    /* Memastikan slot berisi kendaraan. */
+
     if (slot->terisi != 1) {
         return 0;
     }
@@ -256,26 +253,25 @@ int prosesTarifSlot(
         return 0;
     }
 
-    /* Mengubah jam dan menit menjadi total menit. */
+
     waktuMasuk =
         (slot->waktumasuk_hour * 60) + slot->waktumasuk_mnt;
 
     waktuKeluar =
         (slot->waktukeluar_hour * 60) + slot->waktukeluar_mnt;
 
-    /* Menghitung durasi, termasuk jika melewati tengah malam. */
     durasiMenit = waktuKeluar - waktuMasuk;
 
     if (durasiMenit < 0) {
         durasiMenit += 24 * 60;
     }
 
-    /* Menghitung tarif berdasarkan data dari Slotparkir. */
+
     berhasil = prosesPerhitunganTarif(
         slot->kendaraan,
         durasiMenit,
         slot->isMember,
-        jenisHari,
+        jenishari,
         slot->booking,
         slot->karcishilang,
         rincian
@@ -285,8 +281,17 @@ int prosesTarifSlot(
         return 0;
     }
 
-    /* Menyimpan total pembayaran ke array parkir. */
+  
     slot->tarif = (float)rincian->totalBayar;
 
     return 1;
+}
+int ambiljenishari(void){
+    time_t harii = time(NULL);
+    struct tm *ambilhari = localtime(&harii);
+    if (ambilhari != NULL && (ambilhari->tm_wday == 0 || ambilhari->tm_wday == 6)){
+        return HARI_WEEKEND;
+    }
+    return HARI_WEEKDAY;
+
 }

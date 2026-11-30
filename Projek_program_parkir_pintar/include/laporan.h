@@ -1,8 +1,7 @@
 #ifndef LAPORAN_H
 #define LAPORAN_H
+#include "config.h"
 
-#define FOLDER_LAPORAN "laporan"
-#define FOLDER_BACKUP  "backup"
 
 int simpanLaporan(void);
 
